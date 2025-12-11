@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>数据可视化 | 电商分析实践</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- 引入 ECharts -->
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>数据可视化</h1>
+            <p class="subtitle">探索电商平台的多维度数据分析</p>
+            
+            <!-- 数据面板 -->
+            <div class="dashboard-stats">
+                <div class="stat-card">
+                    <div class="stat-icon">📈</div>
+                    <div class="stat-content">
+                        <h3>总销售额</h3>
+                        <p class="stat-value" id="total-revenue">12,450万</p>
+                        <span class="stat-change positive">+15.3%</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🛒</div>
+                    <div class="stat-content">
+                        <h3>总订单量</h3>
+                        <p class="stat-value" id="total-orders">124,500</p>
+                        <span class="stat-change positive">+20.1%</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">👥</div>
+                    <div class="stat-content">
+                        <h3>活跃用户</h3>
+                        <p class="stat-value" id="active-users">208,000</p>
+                        <span class="stat-change positive">+12.7%</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">💰</div>
+                    <div class="stat-content">
+                        <h3>平均客单价</h3>
+                        <p class="stat-value" id="avg-order-value">1,000元</p>
+                        <span class="stat-change negative">-2.3%</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="chart-types">
+                <button class="chart-type-btn active" data-chart="platform">平台发展趋势</button>
+                <button class="chart-type-btn" data-chart="category">商品品类分析</button>
+                <button class="chart-type-btn" data-chart="region">地区分布分析</button>
+                <button class="chart-type-btn" data-chart="monthly">月度趋势分析</button>
+            </div>
+        </header>
+
+        <main>
+            <!-- 平台发展趋势图表 -->
+            <section class="chart-container active" id="platform-chart">
+                <h2 class="chart-title">平台发展趋势分析（2018-2020年）</h2>
+                <div class="data-selector">
+                    <label for="platform-dataset">选择数据集：</label>
+                    <select id="platform-dataset">
+                        <option value="both">全部数据</option>
+                        <option value="orders">仅订单量</option>
+                        <option value="revenue">仅销售额</option>
+                    </select>
+                </div>
+                <div class="chart">
+                    <div id="platform-canvas"></div>
+                </div>
+                <div class="chart-description">
+                    该图表展示了电商平台从2018年到2020年的发展趋势。柱状图表示订单量的变化，折线图表示销售额的增长趋势。
+                    通过双轴设计，可以同时观察不同量级的数据变化，帮助理解平台的整体发展态势。
+                </div>
+            </section>
+
+            <!-- 商品品类分析图表 -->
+            <section class="chart-container" id="category-chart">
+                <h2 class="chart-title">商品品类分析</h2>
+                <div class="chart">
+                    <div id="category-canvas"></div>
+                </div>
+                <div class="chart-description">
+                    该图表分析了不同商品品类的销售额和利润率。电子产品的销售额最高，但图书的利润率最高。
+                    这种分析有助于优化商品结构，重点关注高利润品类。
+                </div>
+            </section>
+
+            <!-- 地区分布分析图表 -->
+            <section class="chart-container" id="region-chart">
+                <h2 class="chart-title">地区分布分析</h2>
+                <div class="chart">
+                    <div id="region-canvas"></div>
+                </div>
+                <div class="chart-description">
+                    该图表展示了不同地区的销售额和用户数量分布。华东地区表现最为突出，华南和华北紧随其后。
+                    地区分析有助于制定区域化的营销策略和资源配置计划。
+                </div>
+            </section>
+
+            <!-- 月度趋势分析图表 -->
+            <section class="chart-container" id="monthly-chart">
+                <h2 class="chart-title">月度趋势分析</h2>
+                <div class="chart">
+                    <div id="monthly-canvas"></div>
+                </div>
+                <div class="chart-description">
+                    该图表展示了全年12个月的销售趋势。第四季度（特别是11月和12月）销售额显著增长，
+                    这与节假日和促销活动密切相关，为库存管理和营销计划提供参考。
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>© 数据可视化 | 电商分析实践</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
